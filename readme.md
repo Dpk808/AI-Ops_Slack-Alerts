@@ -44,6 +44,9 @@ helm install grafana grafana/grafana \
   -f infrastructure/monitoring/grafana/grafana-values.yaml
 ```
 
+![image alt](https://github.com/Dpk808/AI-Ops_Slack-Alerts/blob/main/screenshots/B.1_Kubectl_Commands.png) 
+
+
 ### 3) Deploy the sample app
 ```bash
 kubectl apply -f infrastructure/applications/nginx-deployment.yaml
@@ -65,6 +68,9 @@ pip3 install -r ai-ops/requirements.txt
 python3 ai-ops/monitoring/demo.py
 ```
 
+![image alt](https://github.com/Dpk808/AI-Ops_Slack-Alerts/blob/main/screenshots/B.3_Ruuning_the_script.png) 
+
+
 Behind the scenes, the demo calls scripts in `ai-ops/core/` and `ai-ops/utils/` to simulate anomalies, forecasts, and system checks, which then send Slack alerts via `ai-ops/core/alerting.py`.
 
 ### 6) View dashboards in Grafana
@@ -75,6 +81,7 @@ kubectl port-forward service/prometheus-server 9090:80 &
 kubectl port-forward service/grafana 3000:80 &
 kubectl port-forward service/nginx-test-service 8080:80 &
 ```
+![image alt](https://github.com/Dpk808/AI-Ops_Slack-Alerts/blob/main/screenshots/B.2_PortForwarding.png) 
 
 Open Grafana at http://localhost:3000 (admin/admin). Import the provided dashboards:
 - `dashboards/aiops-dashboard.json`
@@ -82,14 +89,25 @@ Open Grafana at http://localhost:3000 (admin/admin). Import the provided dashboa
 
 You’ll see logs and metrics from the app, including any activity happening inside the pod(s).
 
+![image alt](https://github.com/Dpk808/AI-Ops_Slack-Alerts/blob/main/screenshots/B.32_AIOps_Dashboard.png) 
+
+
 ### Slack alerts
 With a valid `SLACK_WEBHOOK_URL`, you’ll receive alerts in Slack whenever anomalies, forecasts, or status changes occur. This ensures any activity in the pod is both visible in Grafana and notified in Slack.
+
+![image alt](https://github.com/Dpk808/AI-Ops_Slack-Alerts/blob/main/screenshots/B.4_SlackMessage1.png) 
+
+
+
+![image alt](https://github.com/Dpk808/AI-Ops_Slack-Alerts/blob/main/screenshots/B.4-SlackMessage2.png) 
+
 
 ### Quick verification
 Send a test alert to confirm Slack integration works:
 ```bash
 python3 ai-ops/core/alerting.py
 ```
+
 
 If you see the test messages in Slack, you’re good to go.
 
