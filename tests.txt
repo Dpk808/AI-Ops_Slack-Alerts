@@ -1,0 +1,29 @@
+# Start a local Kubernetes (Colima example)
+colima start --cpu 4 --memory 6 --disk 20 --kubernetes
+
+# Add Helm repos
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+
+# Install monitoring stack
+helm install prometheus prometheus-community/kube-prometheus-stack \
+  -f infrastructure/monitoring/prometheus/prometheus-values.yaml
+
+helm install loki grafana/loki-stack \
+  -f infrastructure/monitoring/loki/loki-values.yaml
+
+helm install grafana grafana/grafana \
+  -f infrastructure/monitoring/grafana/grafana-values.yaml
+
+# Deploy sample app
+kubectl apply -f infrastructure/applications/nginx-deployment.yaml
+
+# Port-forward for local access (run in separate terminal or append &)
+kubectl port-forward service/loki 3100:3100 &
+kubectl port-forward service/prometheus-server 9090:80 &
+kubectl port-forward service/grafana 3000:80 &
+kubectl port-forward service/nginx-test-service 8080:80 &
+
+# Run the AI-Ops demo
+python3 ai-ops/monitoring/demo.py
